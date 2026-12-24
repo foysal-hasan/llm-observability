@@ -1,0 +1,15 @@
+{
+  "note": "Synthetic traffic settings. `label` is the metric that should alert, or null when nothing changed.",
+  "cases": [
+    {"name": "steady", "label": null, "before": {}, "after": {}},
+    {"name": "steady, low traffic", "label": null, "n_after": 40, "before": {}, "after": {}},
+    {"name": "errors 2% to 12%", "label": "error_rate", "before": {"error": 0.02}, "after": {"error": 0.12}},
+    {"name": "failed checks 3% to 15%", "label": "check_failure_rate", "before": {"fail": 0.03}, "after": {"fail": 0.15}},
+    {"name": "latency up 50%", "label": "latency_ms", "before": {}, "after": {"latency": 1.5}},
+    {"name": "answers 40% shorter", "label": "output_tokens", "before": {}, "after": {"output": 0.6}},
+    {"name": "small latency change, 5%", "label": null, "before": {}, "after": {"latency": 1.05}},
+    {"name": "latency 30% better", "label": null, "before": {}, "after": {"latency": 0.7}},
+    {"name": "model switched", "label": "model_mix", "before": {}, "after": {"model": "other-model"}},
+    {"name": "errors 2% to 8%, low traffic", "label": "error_rate", "n_after": 60, "before": {"error": 0.02}, "after": {"error": 0.08}}
+  ]
+}
