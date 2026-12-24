@@ -1,0 +1,12 @@
+{
+  "note": "Illustrative starting points, not industry standards. Tune them to your traffic.",
+  "rules": {
+    "alpha": 0.01,
+    "min_samples": 30,
+    "min_rate_change": 0.05,
+    "min_median_shift": 0.25,
+    "psi_limit": 0.25,
+    "max_error_rate": 0.1,
+    "max_p95_latency_ms": 20000
+  }
+}
