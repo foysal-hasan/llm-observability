@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM observability</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="observability.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <a class="home" href="/" aria-label="All products">◂</a><strong>LLM observability</strong>
+  <nav aria-label="Main"><a href="#overview">Overview</a><a href="#traces">Traces</a><a href="#quality">Quality</a><a href="#alerts">Alerts <span id="badge" hidden></span></a><a href="#connect">Connect</a></nav>
+  <div class="who" id="who"></div>
+</header>
+<p id="message" role="status" aria-live="polite"></p>
+<main id="overview-view" class="page wide" hidden>
+  <div class="head"><h1>Overview</h1>
+    <label>Feature <select class="feature"><option value="">All</option></select></label>
+    <label>Period <select id="hours"><option value="24">Last 24 hours</option><option value="168">Last 7 days</option><option value="720">Last 30 days</option></select></label></div>
+  <div id="empty" hidden><h2>No calls in this period</h2><p><a href="#connect">Connect your app</a>, or look at invented traffic with a planted incident first.</p><button id="load-demo" type="button">Load the demo</button></div>
+  <div id="numbers"><p id="demo-note" class="note" hidden>Some of these calls are invented demo data. <button id="delete-demo" type="button">Delete the demo</button></p>
+    <dl id="tiles"></dl><div id="charts"></div><h2>By feature</h2><div class="scroll" id="features"></div><h2>By model</h2><div class="scroll" id="models"></div></div>
+</main>
+<main id="traces-view" class="page wide" hidden>
+  <div class="head"><h1>Traces</h1>
+    <label>Feature <select class="feature"><option value="">All</option></select></label>
+    <label>Problem <select id="problem"><option value="">All calls</option><option value="any">Any problem</option><option value="error">Error</option><option value="empty_output">Empty output</option><option value="truncated">Truncated</option><option value="refusal">Refusal</option><option value="invalid_json">Invalid JSON</option><option value="repetition">Repetition</option><option value="prompt_leak">Prompt leak</option></select></label>
+    <label>Search text <input id="q" type="search" maxlength="200" title="Reads the newest 5000 traces that match the other filters"></label></div>
+  <div class="scroll" id="trace-list"></div><div class="row"><button id="more" type="button" hidden>Show older</button></div>
+</main>
+<main id="trace-view" class="page wide" hidden></main>
+<main id="quality-view" class="page" hidden>
+  <h1>Quality</h1>
+  <p>The AI judges a random sample of your successful calls against one criterion. It must quote the output, and a verdict with an invented quote does not count. The calls are sent to Anthropic and use your plan's AI allowance.</p>
+  <form id="sample-form" class="stack">
+    <label>Criterion <textarea name="criterion" rows="3" minlength="5" maxlength="2000" required>The output does what the user asked, and states nothing as fact that the input does not support.</textarea></label>
+    <div class="head"><label>Feature <select name="feature" class="feature"><option value="">All</option></select></label>
+      <label>Period <select name="hours"><option value="24">Last 24 hours</option><option value="168">Last 7 days</option></select></label>
+      <label>Calls <input name="n" type="number" min="1" max="50" value="10" required></label></div>
+    <button class="main">Judge a sample</button>
+  </form>
+  <div id="sample"></div>
+  <h2>Can you trust the judge?</h2><p id="agreement"></p><p class="soft">This compares the latest verdict on each call with your feedback, whatever the criterion was. Keep to one criterion while you check the judge.</p>
+</main>
+<main id="alerts-view" class="page" hidden>
+  <div class="head"><h1>Alerts</h1><button id="scan" type="button" class="main">Scan now</button></div>
+  <p>A scan compares the last 24 hours with the 7 days before, for each feature. It runs every hour. An alert closes by itself when a later scan no longer finds a difference. After some days a lasting problem also looks normal, so do not read a closed alert as a repair. Alerts are shown here only; no email is sent.</p>
+  <ul id="alert-list"></ul><div class="row"><button id="resolved" type="button">Show resolved alerts</button></div><div id="report"></div>
+</main>
+<main id="connect-view" class="page" hidden>
+  <h1>Connect your app</h1>
+  <p>Create an API key on the <a href="/account">account page</a>, then send each model call. Emails, keys and card numbers are masked before they are stored. Names and addresses are not, so do not log what you must not keep.</p>
+  <h2>Python</h2><p>Copy <a href="tracer.py" download>tracer.py</a> into your app. It needs no other package and sends in the background.</p><pre id="python"></pre>
+  <h2>Any language</h2><p>Send up to 1000 calls at once. Repeating an id is safe. All fields are in the <a href="/docs">API reference</a>.</p><pre id="curl"></pre>
+</main>
+<div id="tip" hidden></div>
+</body>
+</html>
